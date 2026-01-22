@@ -1,0 +1,74 @@
+<div class="container">
+
+  <div class="header">
+    <h2>📝 Task Manager</h2>
+    <button class="logout" (click)="logout()">Logout</button>
+  </div>
+
+  <!-- ADD TASK FORM -->
+  <form (ngSubmit)="addTask()" #taskForm="ngForm">
+
+    <input
+      type="text"
+      placeholder="Title"
+      [(ngModel)]="title"
+      name="title"
+      required
+    />
+
+    <textarea
+      placeholder="Description"
+      [(ngModel)]="description"
+      name="description"
+      required
+    ></textarea>
+
+    <input
+      type="number"
+      min="1"
+      max="5"
+      [(ngModel)]="priority"
+      name="priority"
+      required
+    />
+
+    <input
+      type="date"
+      [(ngModel)]="dueDate"
+      name="dueDate"
+      required
+    />
+
+    <button type="submit" [disabled]="taskForm.invalid">
+      ➕ Add Task
+    </button>
+
+  </form>
+
+  <hr />
+
+  <!-- TASK LIST -->
+  <ul class="task-list">
+
+    <li *ngFor="let task of tasks$ | async"
+        [class.completed]="task.completed">
+
+      <div>
+        <h3>{{ task.title }}</h3>
+        <p>{{ task.description }}</p>
+        <small>
+          Priority: {{ task.priority }} |
+          Due: {{ task.dueDate }}
+        </small>
+      </div>
+
+      <div class="actions">
+        <button (click)="toggleTask(task.id)">✔</button>
+        <button (click)="deleteTask(task.id)">🗑</button>
+      </div>
+
+    </li>
+
+  </ul>
+
+</div>
